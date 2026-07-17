@@ -1,0 +1,33 @@
+
+services:
+
+  # ─── Botpress v12 ──────────────────────────────────────────
+  botpress:
+    image: botpress/server:v12_31_9
+    restart: unless-stopped
+    container_name: botpress
+    ports:
+      - "3001:3000"
+    environment:
+      BP_HOST: 0.0.0.0
+      NODE_ENV: production
+      EXTERNAL_URL: http://localhost:3001
+      DATABASE_URL: postgres://${PG_USER}:${PG_PASSWORD}@${PG_HOST}:${PG_PORT:-5432}/${PG_DB:-botpress}
+      # PostgreSQL externo
+      PG_HOST: ${PG_HOST}
+      PG_PORT: ${PG_PORT:-5432}
+      PG_USER: ${PG_USER}
+      PG_PASSWORD: ${PG_PASSWORD}
+      PG_DB: ${PG_DB:-botpress}
+      PG_SSL: "false"
+    volumes:
+      - botpress_data:/botpress/data
+    networks:
+      - botpress-net
+
+volumes:
+  botpress_data:
+
+networks:
+  botpress-net:
+    driver: bridge
